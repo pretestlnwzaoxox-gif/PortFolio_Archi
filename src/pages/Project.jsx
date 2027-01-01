@@ -2,7 +2,7 @@ import { Link, useParams } from 'react-router'
 import { profile } from '../data/profile.js'
 import { allCompetitions, allProjects, find, formatDate } from '../data/index.js'
 import Cover from '../components/Cover.jsx'
-import FloorPlan from '../components/FloorPlan.jsx'
+import Diagram from '../components/Diagram.jsx'
 import { Result, Sample } from '../components/Tags.jsx'
 import NotFound from './NotFound.jsx'
 
@@ -13,9 +13,8 @@ export default function Project() {
   const contests = allCompetitions.filter((c) => c.project === slug)
   const facts = [
     ['Type', item.category],
-    ['Location', item.location],
+    ['Role', item.role],
     ['Date', formatDate(item.date)],
-    ['Floor area', `${item.area.toLocaleString('en-US')} m²`],
     ['Status', item.status],
   ]
 
@@ -31,10 +30,10 @@ export default function Project() {
         <div className="cover"><Cover item={item} eager /></div>
         <div className="readme">
           <p className="lead">{item.summary}</p>
-          <h2>Brief</h2><p>{item.brief}</p>
-          <h2>Concept</h2><p>{item.concept}</p>
+          <h2>Problem</h2><p>{item.problem}</p>
+          <h2>Solution</h2><p>{item.solution}</p>
           <h2>Details</h2><p>{item.detail}</p>
-          {item.plan && <><h2>Floor plan</h2><FloorPlan rooms={item.plan} title={item.title} /></>}
+          {item.diagram && <><h2>System diagram</h2><Diagram {...item.diagram} title={item.title} /></>}
           {item.gallery?.length > 0 && (
             <><h2>More images</h2><div className="gallery">{item.gallery.map((g) => <img key={g.src} src={g.src} alt={g.alt} loading="lazy" />)}</div></>
           )}
@@ -45,6 +44,16 @@ export default function Project() {
         <section>
           <h2>About</h2>
           <dl>{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+          {(item.repo || item.demo) && (
+            <p className="actions">
+              {item.repo && <a href={item.repo} target="_blank" rel="noreferrer">Source code</a>}
+              {item.demo && <a href={item.demo} target="_blank" rel="noreferrer">Live demo</a>}
+            </p>
+          )}
+        </section>
+        <section>
+          <h2>Built with</h2>
+          <ul className="tags">{item.stack.map((s) => <li key={s} className="tag">{s}</li>)}</ul>
         </section>
         {contests.length > 0 && (
           <section>

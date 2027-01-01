@@ -1,8 +1,10 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router'
 import { profile } from './data/profile.js'
 import { allCertificates, allCompetitions, allProjects } from './data/index.js'
 import Icon from './components/Icon.jsx'
+import Palette from './components/Palette.jsx'
+import Snow from './components/Snow.jsx'
 import ProfileLayout from './components/ProfileLayout.jsx'
 import Overview from './pages/Overview.jsx'
 import Projects from './pages/Projects.jsx'
@@ -19,17 +21,53 @@ const tabs = [
   { to: '/certificates', label: 'Certificates', icon: 'certificate', count: allCertificates.length },
 ]
 
+// Snow is on by default, unless the visitor turned it off or prefers reduced motion
+const readSnow = () => {
+  try {
+    const saved = localStorage.getItem('snow')
+    if (saved) return saved === 'on'
+  } catch { /* storage blocked */ }
+  return !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+}
+
 export default function App() {
+  const [snow, setSnow] = useState(readSnow)
+  const [searching, setSearching] = useState(false)
   const { pathname } = useLocation()
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [pathname])
+  useEffect(() => {
+    const onKey = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault()
+        setSearching((s) => !s)
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
+
+  const toggleSnow = () => {
+    setSnow(!snow)
+    try { localStorage.setItem('snow', snow ? 'off' : 'on') } catch { /* storage blocked */ }
+  }
 
   return (
     <>
+      {snow && <Snow />}
+      {searching && <Palette onClose={() => setSearching(false)} />}
       <a className="skip" href="#main">Skip to content</a>
       <header>
-        <div className="wrap"><Link to="/" className="brand">{profile.name}</Link></div>
+        <div className="wrap top">
+          <Link to="/" className="brand">{profile.name}</Link>
+          <button type="button" className="search" onClick={() => setSearching(true)}>
+            <Icon name="search" /><span>Search</span><kbd>⌘K</kbd>
+          </button>
+          <button type="button" className="toggle" aria-pressed={snow} onClick={toggleSnow}>
+            <Icon name="snow" /><span>Snow</span>
+          </button>
+        </div>
         <nav className="wrap scroll" aria-label="Main menu">
           {tabs.map((t) => (
             <NavLink key={t.to} to={t.to} end={t.to === '/'}>
