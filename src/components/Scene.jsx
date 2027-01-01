@@ -1,218 +1,157 @@
 // Project drawings, used until a project has a real photo
-// Light always comes from the top left, so shaded sides are on the right
+// Keep the subject inside x 200-1000, y 170-630: cards and the avatar crop to the middle
 
 const range = (n) => Array.from({ length: n }, (_, i) => i)
 
-function Person({ x, y, color = '#2b1626' }) {
+// Wireless signal arcs above a point
+function Signal({ x, y, s = 1, color = '#fff' }) {
   return (
-    <g fill={color} transform={`translate(${x} ${y})`}>
-      <circle cx="0" cy="-62" r="7" />
-      <path d="M-9-52Q0-58 9-52L8-26 6 0H1L0-24-2 0H-7L-8-26Z" />
+    <g transform={`translate(${x} ${y}) scale(${s})`} fill="none" stroke={color} strokeWidth="9" strokeLinecap="round">
+      <circle r="5" fill={color} stroke="none" />
+      <path d="M-20-18A27 27 0 0 1 20-18M-38-36A53 53 0 0 1 38-36M-56-54A79 79 0 0 1 56-54" />
     </g>
   )
 }
 
-function Courtyard() {
+function Greenhouse() {
   return (
     <>
-      <path fill="#a9d3ee" d="M-900 0H2100V800H-900Z" />
-      <path fill="#94c3e2" d="M-900 520Q-600 400-300 490T200 430T700 470T1200 400T1700 460T2100 420V800H-900Z" />
-      <path fill="#7fb0d2" d="M-900 580Q-500 500-100 560T600 530T1300 540T2100 510V800H-900Z" />
-      {/* Courtyard tree */}
-      <path fill="#5a2a3c" d="M640 660Q650 520 610 420L624 412Q650 470 656 500Q664 440 706 396L718 406Q676 470 674 660Z" />
-      <g fill="#e39a1c">
-        <circle cx="600" cy="360" r="86" /><circle cx="720" cy="350" r="92" /><circle cx="662" cy="290" r="92" />
-      </g>
-      <g fill="#f4b92e">
-        <circle cx="580" cy="340" r="68" /><circle cx="694" cy="326" r="72" /><circle cx="640" cy="268" r="70" />
-      </g>
-      {/* Tower behind */}
-      <path fill="#6a4c93" d="M250 270H400V700H250Z" /><path fill="#523a75" d="M400 270H440V700H400Z" />
-      <path fill="#a9d3ee" d="M290 310H350V390H290Z" />
-      {/* Yellow wall */}
-      <path fill="#f4b92e" d="M600 480H1040V680H600Z" /><path fill="#cf8f17" d="M1040 480H1120V680H1040Z" />
-      <path fill="#d99c1e" d="M600 480H700L800 680H600Z" />
-      <path fill="#2b1626" d="M850 530H990V680H850Z" /><path fill="#7fb0d2" d="M862 542H914V680H862Z" /><path fill="#94c3e2" d="M926 542H978V680H926Z" />
-      {/* Pink wall */}
-      <path fill="#d8446b" d="M60 400H600V680H60Z" /><path fill="#a92c50" d="M600 400H640V680H600Z" />
-      <path fill="#c2335c" d="M60 400H600V416H60Z" />
-      <path fill="#5c1a33" d="M430 500H530V680H430Z" /><path fill="#f4b92e" d="M452 500H530V680H452Z" /><path fill="#d99c1e" d="M500 500H530V680H500Z" />
-      <path fill="#e9688a" d="M110 455H320V470H110Z" /><path fill="#a92c50" d="M110 470H320V478H110Z" />
-      {/* Ground and pool */}
-      <path fill="#eeb09b" d="M-900 680H2100V800H-900Z" />
-      <path fill="#d58d7b" d="M60 680H1120L1230 712H170Z" />
-      <path fill="#3f8fc0" d="M640 730H1500L1580 800H580Z" />
-      <path fill="#d8809a" d="M640 730H760L740 800H580Z" /><path fill="#d9b765" d="M760 730H1090L1080 800H740Z" />
-      <g fill="#a9d3ee"><path d="M700 752H860V756H700ZM960 768H1160V772H960ZM1230 748H1360V752H1230ZM780 784H900V788H780Z" /></g>
-      <path fill="#5a2a3c" opacity=".35" d="M372 706L460 724 466 718 380 702Z" />
-      <Person x={374} y={706} />
-      {/* Cacti */}
-      <g fill="#3f6b4f"><rect x="1190" y="540" width="30" height="150" rx="15" /><rect x="1160" y="590" width="20" height="60" rx="10" /><path d="M1166 634H1200V652H1172Z" /><rect x="1232" y="570" width="20" height="56" rx="10" /><path d="M1206 610H1246V626H1206Z" /></g>
-      <g fill="#3f6b4f"><rect x="-120" y="560" width="28" height="130" rx="14" /><rect x="-70" y="610" width="22" height="80" rx="11" /><rect x="-160" y="630" width="20" height="60" rx="10" /></g>
-    </>
-  )
-}
-
-function Library() {
-  return (
-    <>
-      <path fill="#f3c9b5" d="M0 0H1200V800H0Z" />
-      <circle cx="930" cy="190" r="74" fill="#fbe6cf" />
-      <path fill="#e5ab9c" d="M0 330H90V290H170V340H260V260H330V330H1200V600H0Z" />
-      <path fill="#1f5d73" d="M90 230H1010V400H90Z" /><path fill="#154455" d="M1010 230L1100 262V400H1010Z" />
-      <path fill="#f6d38a" d="M116 262H984V372H116Z" />
-      {range(38).map((i) => <path key={i} fill={i % 2 ? '#1f5d73' : '#2c7590'} d={`M${974 - i * 23} 262h10v110h-10z`} />)}
-      <path fill="#2c7590" d="M70 214H1026V236H70Z" /><path fill="#154455" d="M1026 214L1118 248V268L1026 236Z" />
-      <path fill="#e8eef0" d="M90 400H1010V600H90Z" /><path fill="#b4c4ca" d="M1010 400L1100 400V600H1010Z" />
-      {range(6).map((i) => (
-        <g key={i} transform={`translate(${116 + i * 150} 0)`}>
-          <path fill="#154455" d="M0 600V490A59 59 0 0 1 118 490V600Z" />
-          <path fill="#e5ab9c" d="M22 600V496A48 48 0 0 1 118 492V600Z" />
-          <path fill="#f3c9b5" d="M22 600V560H118V600Z" />
+      <path fill="#f7b267" d="M0 0H1200V800H0Z" /><circle cx="880" cy="230" r="90" fill="#ffe1a8" />
+      <path fill="#e08e5a" d="M0 470Q250 380 520 450T1200 400V800H0Z" />
+      <path fill="#7a4a3a" d="M0 610H1200V800H0Z" /><path fill="#5f372c" d="M210 610H960L1040 650H290Z" />
+      <path fill="#d5f0ee" d="M210 610V370L570 190 930 370V610Z" /><path fill="#a9d9d6" d="M570 190L930 370V610H570Z" />
+      <path fill="#c0e6e3" d="M210 370L570 190 930 370Z" opacity=".7" />
+      {range(7).map((i) => (
+        <g key={i} transform={`translate(${268 + i * 100} 600)`}>
+          <path fill="#2f7d4f" d="M-5 0V-90H5V0Z" />
+          <path fill="#3f9e63" d="M0-30Q-46-34-50-78Q-6-74 0-30ZM0-56Q46-60 50-104Q6-100 0-56ZM0-86Q-34-94-34-130Q0-124 0-86Z" />
+          {i % 2 === 0 && <circle cx="22" cy="-52" r="13" fill="#e8453c" />}
         </g>
       ))}
-      <Person x={350} y={600} /><Person x={376} y={600} color="#c2335c" /><Person x={800} y={600} />
-      <path fill="#cfdadd" d="M0 600H1200V626H0Z" /><path fill="#8fa5ad" d="M0 626H1200V644H0Z" />
-      <path fill="#2c7590" d="M0 644H1200V800H0Z" />
-      {range(6).map((i) => <path key={i} fill="#1f5d73" d={`M${116 + i * 150} 644h118v70a59 40 0 0 1-118 0z`} />)}
-      <g fill="#8fc0cf"><path d="M80 690H300V695H80ZM420 730H700V735H420ZM820 700H1010V705H820ZM200 764H360V769H200ZM900 762H1140V767H900Z" /></g>
-      <path fill="#c2335c" d="M540 706Q640 742 780 704L752 744H574Z" /><path fill="#8b1f41" d="M560 728Q640 746 764 728L752 744H574Z" />
+      <path fill="#5b3425" d="M226 584H914V616H226Z" />
+      <g fill="none" stroke="#fff" strokeWidth="9"><path d="M210 612V370L570 190 930 370V612M210 370H930M390 280V612M570 190V612M750 280V612" /></g>
+      <path fill="#23445c" d="M1010 430H1022V640H1010ZM970 430H1062V500H970Z" /><circle cx="996" cy="465" r="9" fill="#7dffb0" /><path fill="#7fd6ff" d="M1016 453H1048V477H1016Z" />
+      <Signal x={1016} y={410} color="#23445c" />
     </>
   )
 }
 
-function Kiln() {
-  const kiln = (x, h) => (
-    <g key={x} transform={`translate(${x} 0)`}>
-      <path fill="#b5432a" d={`M96 ${h}H164L176 420H84Z`} /><path fill="#8c2f1d" d={`M136 ${h}H164L176 420H142Z`} />
-      <path fill="#d9684a" d={`M88 ${h - 14}H172V${h + 8}H88Z`} />
-      <path fill="#c9532f" d="M0 640V520Q10 400 130 392Q250 400 260 520V640Z" />
-      <path fill="#8c2f1d" d="M150 393Q250 404 260 520V640H190Q200 470 150 393Z" />
-      <g stroke="#a63c22" strokeWidth="4" fill="none"><path d="M8 480H190M2 520H194M0 560H192M0 600H190M30 440H180" /></g>
-      <path fill="#3a1410" d="M82 640V566A46 46 0 0 1 174 566V640Z" /><path fill="#f6b04a" d="M100 640V572A30 30 0 0 1 160 572V640Z" />
+function Laptop() {
+  const bars = [60, 95, 72, 130, 108, 156, 140]
+  return (
+    <>
+      <path fill="#5146b8" d="M0 0H1200V800H0Z" /><circle cx="600" cy="390" r="330" fill="#6358cf" />
+      <path fill="#1d1b40" d="M270 190Q270 168 292 168H908Q930 168 930 190V580H270Z" />
+      <path fill="#f4f7ff" d="M292 190H908V560H292Z" />
+      <path fill="#23215a" d="M292 190H412V560H292Z" />
+      <g fill="#8d85e8">{range(5).map((i) => <rect key={i} x="312" y={262 + i * 44} width={i === 1 ? 80 : 64} height="14" rx="7" fill={i === 1 ? '#f4b92e' : undefined} />)}</g>
+      <circle cx="334" cy="222" r="15" fill="#7fd6ff" />
+      {['#ff7a6b', '#35c2a5', '#f4b92e'].map((c, i) => (
+        <g key={c} transform={`translate(${436 + i * 154} 212)`}><rect width="138" height="76" rx="8" fill={c} /><path fill="#fff" d="M14 18H66V28H14ZM14 42H100V60H14Z" opacity=".9" /></g>
+      ))}
+      <rect x="436" y="308" width="270" height="228" rx="8" fill="#dfe4fb" />
+      {bars.map((h, i) => <rect key={i} x={456 + i * 34} y={516 - h} width="22" height={h} rx="4" fill={i === 5 ? '#ff7a6b' : '#5146b8'} />)}
+      <rect x="722" y="308" width="162" height="228" rx="8" fill="#dfe4fb" />
+      {range(5).map((i) => <g key={i}><circle cx="746" cy={336 + i * 42} r="10" fill={['#35c2a5', '#f4b92e', '#ff7a6b', '#35c2a5', '#7fd6ff'][i]} /><rect x="766" y={329 + i * 42} width={i % 2 ? 76 : 98} height="14" rx="7" fill="#a5aee6" /></g>)}
+      <path fill="#c9cdf0" d="M190 580H1010L1040 612Q1040 626 1020 626H180Q160 626 160 612Z" /><path fill="#9a9fd4" d="M160 612H1040Q1040 626 1020 626H180Q160 626 160 612ZM520 580H680L670 594H530Z" />
+      <path fill="#3d3399" d="M160 626H1040L1120 660H240Z" />
+    </>
+  )
+}
+
+function Rack() {
+  const leds = ['#7dffb0', '#7fd6ff', '#7dffb0', '#f4b92e']
+  return (
+    <>
+      <path fill="#0f5e78" d="M0 0H1200V800H0Z" /><path fill="#0b4a60" d="M0 640H1200V800H0Z" />
+      <path fill="#1b7894" d="M0 90H1200V112H0ZM0 640V112L120 170V640ZM1200 640V112L1080 170V640Z" />
+      {range(3).map((r) => (
+        <g key={r} transform={`translate(${190 + r * 280} 0)`}>
+          <path fill="#0a1f2e" d="M0 150H240V660H0Z" /><path fill="#061621" d="M240 150L262 170V660H240Z" /><path fill="#35556b" d="M0 150H240V164H0Z" />
+          {range(9).map((i) => (
+            <g key={i} transform={`translate(16 ${178 + i * 52})`}>
+              <rect width="208" height="42" rx="4" fill={(i + r) % 4 === 1 ? '#2a5d86' : '#23394a'} />
+              {(i + r) % 4 === 1
+                ? range(8).map((p) => <rect key={p} x={14 + p * 18} y="14" width="12" height="14" fill="#0a1f2e" />)
+                : range(3).map((p) => <rect key={p} x="14" y={11 + p * 8} width="112" height="4" fill="#0a1f2e" />)}
+              {range(2).map((p) => <circle key={p} cx={174 + p * 18} cy="21" r="5.500" fill={r === 1 && i === 4 ? '#ff5b4d' : leds[(i + p + r) % 4]} />)}
+            </g>
+          ))}
+        </g>
+      ))}
+      <g fill="none" strokeWidth="8" strokeLinecap="round">
+        <path stroke="#f4b92e" d="M368 250Q450 330 500 306" /><path stroke="#ff7a6b" d="M368 458Q450 560 500 514" /><path stroke="#f4b92e" d="M648 306Q730 400 780 358" /><path stroke="#7fd6ff" d="M648 514Q730 600 780 566" />
+      </g>
+    </>
+  )
+}
+
+function Campus() {
+  const building = (x, y, w, h, c, side) => (
+    <g key={x} transform={`translate(${x} ${y})`}>
+      <path fill={c} d={`M0 0H${w}V${h}H0Z`} /><path fill={side} d={`M${w} 0L${w + 40} 22V${h}H${w}Z`} />
+      {range(Math.floor((h - 60) / 54)).map((r) => range(Math.floor((w - 20) / 46)).map((k) => (
+        <rect key={`${r}${k}`} x={18 + k * 46} y={24 + r * 54} width="28" height="32" fill={(r * 2 + k) % 3 ? '#fff3cf' : '#2b4a78'} />
+      )))}
+      <path fill="#1c2f55" d={`M${w / 2 - 20} ${h - 46}h40v46h-40z`} />
     </g>
   )
   return (
     <>
-      <path fill="#f7dc9c" d="M0 0H1200V800H0Z" />
-      <path fill="#eec684" d="M0 420Q200 370 420 410T800 380T1200 410V700H0Z" />
-      {kiln(60, 150)}{kiln(340, 90)}{kiln(620, 170)}
-      {/* New roof and walkway */}
-      <path fill="#24404f" d="M20 338H1180V356H20Z" /><path fill="#3b6276" d="M20 330H1180V340H20Z" />
-      <g fill="#24404f">{[40, 326, 606, 890, 1150].map((x) => <path key={x} d={`M${x} 350h9v300h-9z`} />)}</g>
-      <path fill="#a8cdd6" d="M899 440H1150V640H899Z" /><path fill="#c9e2e6" d="M899 440H1000L940 640H899Z" />
-      <g fill="#24404f"><path d="M899 434H1160V446H899ZM960 440H965V640H960ZM1023 440H1028V640H1023ZM1086 440H1091V640H1086ZM899 536H1150V541H899Z" /></g>
-      <path fill="#d99f5f" d="M0 640H1200V800H0Z" /><path fill="#b97f47" d="M20 640H1180L1200 664V672H60Z" />
-      {[90, 230, 840, 980].map((x) => (
-        <g key={x} transform={`translate(${x} 716)`}>
-          <path fill="#c9532f" d="M0 0H96V50H0Z" /><path fill="#8c2f1d" d="M96 0H116V50H96Z" /><path fill="#e07a58" d="M0 0L20-12H116L96 0Z" />
-          <path stroke="#8c2f1d" strokeWidth="3" d="M0 16H96M0 33H96M32 0V16M64 0V16M16 16V33M48 16V33M80 16V33M32 33V50M64 33V50" />
-        </g>
-      ))}
-      <Person x={560} y={706} /><Person x={1056} y={640} />
+      <path fill="#ff8f7a" d="M0 0H1200V800H0Z" /><circle cx="600" cy="420" r="310" fill="#ffa892" />
+      <path fill="#d96a63" d="M0 600H1200V800H0Z" />
+      <path fill="#b9504f" d="M200 610H1010L1080 646H270Z" />
+      {building(210, 390, 170, 220, '#f4f1ea', '#c9c1b8')}
+      {building(490, 300, 190, 310, '#ffd166', '#d9a53c')}
+      {building(800, 370, 180, 240, '#f4f1ea', '#c9c1b8')}
+      <Signal x={295} y={370} color="#1c2f55" /><Signal x={585} y={280} color="#1c2f55" /><Signal x={890} y={350} color="#1c2f55" />
+      <g fill="none" stroke="#1c2f55" strokeWidth="8" strokeDasharray="4 18" strokeLinecap="round"><path d="M295 610V690H890V610M585 610V690" /></g>
+      <g fill="#7fd6ff" stroke="#1c2f55" strokeWidth="6"><circle cx="295" cy="690" r="15" /><circle cx="585" cy="690" r="15" /><circle cx="890" cy="690" r="15" /></g>
     </>
   )
 }
 
-function Market() {
-  const stalls = ['#c2335c', '#f4b92e', '#3f8fc0', '#e8734a', '#6a4c93', '#f4b92e']
+function Energy() {
   return (
     <>
-      <path fill="#ffd9a0" d="M0 0H1200V800H0Z" /><circle cx="250" cy="250" r="96" fill="#fff0cf" />
-      <path fill="#f3b77e" d="M0 470H120V430H240V470H420V410H500V460H760V420H900V470H1200V640H0Z" />
-      <path fill="#4b2239" d="M60 440H1140V640H60Z" opacity=".22" />
-      <g fill="#4b2239">{range(6).map((i) => <path key={i} d={`M${84 + i * 204} 440h12v220h-12z`} />)}</g>
-      {/* Folded roof */}
-      {range(5).map((i) => (
-        <g key={i} transform={`translate(${70 + i * 212} 0)`}>
-          <path fill="#ef7f5a" d="M0 440L106 250 106 330 0 476Z" /><path fill="#b8452f" d="M106 250L212 440V476L106 330Z" />
-          <path fill="#ffb08f" d="M0 440L106 250V260L0 452Z" />
-        </g>
-      ))}
-      {stalls.map((c, i) => (
-        <g key={i} transform={`translate(${104 + i * 176} 0)`}>
-          <path fill="#fff7ea" d="M0 540H132V560H0Z" /><path fill={c} d="M0 520L14 494H118L132 520V544H0Z" />
-          <path fill="#fff7ea" d="M33 520L40 494H66V544H33ZM99 520L92 494H118L132 520V544H99Z" opacity=".85" />
-          <path fill="#7a3b2e" d="M4 610H128V664H4Z" /><path fill="#5a2723" d="M88 610H128V664H88Z" />
-          {range(6).map((j) => <circle key={j} cx={18 + j * 19} cy="604" r="11" fill={stalls[(i + j + 1) % 5]} />)}
-        </g>
-      ))}
-      <path fill="#e59a6b" d="M0 660H1200V800H0Z" /><path fill="#c67550" d="M70 660H1140L1200 700H160Z" />
-      <Person x={230} y={706} /><Person x={258} y={704} color="#8b1f41" /><Person x={640} y={724} /><Person x={920} y={702} color="#24404f" />
-      <path fill="#ffc48f" d="M0 752H1200V756H0Z" />
+      <path fill="#2a9d8f" d="M0 0H1200V800H0Z" /><circle cx="250" cy="200" r="80" fill="#ffe08a" />
+      <path fill="#1f7d72" d="M0 610H1200V800H0Z" /><path fill="#17655c" d="M280 616H880L960 652H360Z" />
+      <path fill="#fff4dc" d="M280 370H880V616H280Z" /><path fill="#e2cfa6" d="M880 370L920 392V616H880Z" />
+      <path fill="#d1495b" d="M230 380L580 180 940 380Z" /><path fill="#a93547" d="M580 180L940 380H860L560 192Z" />
+      <path fill="#1d3f72" d="M300 326L520 200 556 262 360 374Z" /><path stroke="#8fc4ff" strokeWidth="5" d="M356 295L402 350M412 263L455 320M466 231L505 291M330 350L538 231" />
+      <path fill="#cfe8e4" d="M310 400H560V616H310Z" /><path fill="#ffe7a8" d="M580 400H850V616H580Z" />
+      <path fill="#8a6b4a" d="M330 540H540V616H330Z" /><path fill="#fff" d="M352 420H470V462H352Z" /><path stroke="#7fb6c9" strokeWidth="6" d="M364 476V500M390 476V506M416 476V500M442 476V506" />
+      <path stroke="#4a3b2a" strokeWidth="6" d="M714 400V436" /><path fill="#f4b92e" d="M680 470L700 436H728L748 470Z" />
+      <path fill="#3c6e9e" d="M620 560H810V616H620ZM620 530H650V570H620ZM780 530H810V570H780Z" />
+      <path fill="#12313f" d="M950 450H1080V616H950Z" /><path fill="#7fd6ff" d="M968 470H1062V524H968Z" /><path fill="#f4b92e" d="M1020 472L996 502H1012L1006 522 1034 492H1018Z" /><g fill="#7dffb0"><circle cx="982" cy="556" r="8" /><circle cx="1010" cy="556" r="8" /></g>
+      <Signal x={1015} y={430} color="#fff" />
     </>
   )
 }
 
-function Housing() {
-  const inner = ['#f4b92e', '#f28c5a', '#ffd67a', '#e8607f']
+function Phone() {
   return (
     <>
-      <path fill="#2c2a5e" d="M0 0H1200V800H0Z" /><path fill="#4a3d7c" d="M0 330H1200V800H0Z" /><path fill="#7a5594" d="M0 520H1200V800H0Z" />
-      <circle cx="170" cy="150" r="46" fill="#fbe6cf" /><circle cx="190" cy="140" r="40" fill="#2c2a5e" />
-      <path fill="#39326b" d="M0 480H110V420H200V520H280V700H0ZM960 440H1060V390H1200V700H960Z" />
-      <g fill="#f4b92e">{[[30, 520], [70, 560], [140, 460], [150, 540], [1090, 430], [1140, 500], [1100, 560], [1010, 480]].map(([x, y]) => <path key={x} d={`M${x} ${y}h14v20h-14z`} />)}</g>
-      <path fill="#e9e3f0" d="M280 90H860V700H280Z" /><path fill="#9c8fb8" d="M860 90L960 130V700H860Z" />
-      <path fill="#fff" d="M270 78H868V94H270Z" />
-      {range(6).map((r) => range(4).map((c) => {
-        const x = 300 + c * 138, y = 112 + r * 98, out = (r + c) % 2 === 0
-        return (
-          <g key={`${r}${c}`}>
-            <path fill={inner[(r * 3 + c) % 4]} d={`M${x} ${y}h122v78h-122z`} />
-            <path fill="#2b1626" opacity=".22" d={`M${x + 84} ${y}h38v78h-38z`} />
-            <path fill="#2b1626" opacity=".7" d={`M${x + 58} ${y}h4v78h-4z`} />
-            {out && <>
-              <path fill="#8a7ba9" d={`M${x - 8} ${y + 84}h138l14 22h-138z`} />
-              <path fill="#fff" d={`M${x - 12} ${y + 44}h142v42h-142z`} /><path fill="#c5bbd8" d={`M${x + 130} ${y + 44}l12 6v42l-12-6z`} />
-              <g fill="#4d8060"><circle cx={x + 12} cy={y + 40} r="13" /><circle cx={x + 30} cy={y + 36} r="11" /></g>
-            </>}
-          </g>
-        )
-      }))}
-      <path fill="#3b2a55" d="M0 700H1200V800H0Z" /><path fill="#2b1d42" d="M280 700H960L1100 740H420Z" />
-      <path fill="#f4b92e" d="M0 758H1200V763H0Z" />
-      <Person x={220} y={730} color="#f3e4ea" /><Person x={1020} y={724} color="#f3e4ea" />
+      <path fill="#d6437a" d="M0 0H1200V800H0Z" /><circle cx="600" cy="400" r="320" fill="#e25d90" />
+      <path fill="#a82c5b" d="M490 690L560 720H800L730 640Z" />
+      <rect x="450" y="110" width="300" height="580" rx="40" fill="#22123a" /><rect x="466" y="126" width="268" height="548" rx="26" fill="#fff8f2" />
+      <path fill="#22123a" d="M548 126H652V142Q652 150 644 150H556Q548 150 548 142Z" />
+      <circle cx="600" cy="300" r="96" fill="none" stroke="#f3d6e0" strokeWidth="22" /><path fill="none" stroke="#d6437a" strokeWidth="22" strokeLinecap="round" d="M600 204A96 96 0 1 1 509 330" />
+      <text x="600" y="322" textAnchor="middle" fontSize="64" fontWeight="700" fill="#22123a" fontFamily="Chakra Petch, sans-serif">A27</text>
+      {range(3).map((i) => <g key={i}><rect x="490" y={432 + i * 54} width="220" height="42" rx="10" fill={i ? '#f6e3ea' : '#ffd166'} /><circle cx="514" cy={453 + i * 54} r="10" fill="#d6437a" /><rect x="536" y={446 + i * 54} width={i === 1 ? 90 : 120} height="14" rx="7" fill="#22123a" opacity=".65" /></g>)}
+      <rect x="520" y="606" width="160" height="40" rx="20" fill="#22123a" />
+      <g><rect x="210" y="250" width="200" height="110" rx="16" fill="#fff8f2" /><circle cx="250" cy="305" r="22" fill="#35c2a5" /><path fill="none" stroke="#fff" strokeWidth="6" d="M240 305L248 313 262 297" /><path fill="#22123a" opacity=".65" d="M286 284H384V298H286ZM286 312H350V326H286Z" /></g>
+      <g transform="translate(800 390)"><rect width="190" height="190" rx="16" fill="#fff8f2" /><g fill="#22123a"><path d="M24 24H78V78H24ZM112 24H166V78H112ZM24 112H78V166H24Z" /><path d="M96 96H114V114H96ZM132 96H150V114H132ZM114 114H132V132H114ZM150 132H168V168H132V150H150ZM96 150H114V168H96Z" /></g><g fill="#fff8f2"><path d="M36 36H66V66H36ZM124 36H154V66H124ZM36 124H66V154H36Z" /></g><g fill="#22123a"><path d="M44 44H58V58H44ZM132 44H146V58H132ZM44 132H58V146H44Z" /></g></g>
     </>
   )
 }
 
-function Cabin() {
-  return (
-    <>
-      <path fill="#f9b8a6" d="M0 0H1200V800H0Z" /><circle cx="320" cy="230" r="80" fill="#ffe3c4" />
-      <path fill="#e595a0" d="M0 380Q160 270 330 350T640 300T900 340T1200 260V800H0Z" />
-      <path fill="#b8708f" d="M0 480Q200 380 400 460T800 400T1200 380V800H0Z" />
-      <path fill="#7d4f7c" d="M0 590Q220 500 460 560T1200 470V800H0Z" />
-      <path fill="#2f5d50" d="M0 760Q300 740 560 660T1200 500V800H0Z" />
-      <g fill="#24483f">{[[1010, 540, 1.2], [1090, 520, 1.5], [1160, 510, 1.1], [960, 560, .8]].map(([x, y, s]) => (
-        <path key={x} transform={`translate(${x} ${y}) scale(${s})`} d="M-5 20V-10H-46Q-22-30-14-60H-32Q-10-90 0-150Q10-90 32-60H14Q22-30 46-10H5V20Z" />
-      ))}</g>
-      {/* Stilts, underside and house */}
-      <g fill="#4b2a2a"><path d="M400 540H414V722H400ZM520 540H534V682H520ZM640 540H654V650H640ZM760 540H774V618H760ZM860 540H874V600H860Z" /><path d="M400 690L520 548 528 556 408 700ZM640 560L528 672 534 680 648 566Z" /></g>
-      <path fill="#6d3b31" d="M340 526H890V546H340Z" />
-      <path fill="#c97b4a" d="M520 370H840V526H520Z" /><path fill="#94512f" d="M840 370H880V526H840Z" />
-      <g stroke="#a9623a" strokeWidth="3"><path d="M730 372V526M752 372V526M774 372V526M796 372V526M818 372V526" /></g>
-      <path fill="#ffd98a" d="M536 392H716V526H536Z" /><path fill="#f3b45c" d="M660 392H716V526H660Z" />
-      <g fill="#4b2a2a"><path d="M594 392H599V526H594ZM654 392H659V526H654Z" /></g>
-      <path fill="#5a2338" d="M420 372L660 268 920 372V390H420Z" /><path fill="#7a3350" d="M420 372L660 268 690 280 470 372Z" /><path fill="#3e1626" d="M420 376H920V390H420Z" />
-      <g fill="#6d3b31"><path d="M340 470H520V477H340Z" />{range(9).map((i) => <path key={i} d={`M${342 + i * 21} 472h4v54h-4z`} />)}</g>
-      <Person x={440} y={526} />
-      <path fill="#1f4037" d="M0 800Q200 770 420 780T900 740T1200 690V800Z" />
-    </>
-  )
-}
+const scenes = { greenhouse: Greenhouse, laptop: Laptop, rack: Rack, campus: Campus, energy: Energy, phone: Phone }
 
-const scenes = { courtyard: Courtyard, library: Library, kiln: Kiln, market: Market, housing: Housing, cabin: Cabin }
-
-export default function Scene({ name, label, wide = false }) {
-  const Art = scenes[name] ?? Courtyard
+export default function Scene({ name, label }) {
+  const Art = scenes[name] ?? Laptop
   return (
-    <svg
-      viewBox={wide ? '-300 170 1800 630' : '0 0 1200 800'}
-      preserveAspectRatio="xMidYMax slice"
-      role="img"
-      aria-label={label}
-    >
+    <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label={label}>
       <Art />
     </svg>
   )

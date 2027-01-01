@@ -4,6 +4,7 @@ import { allCompetitions, allProjects, find, formatDate } from '../data/index.js
 import Activity from '../components/Activity.jsx'
 import Cover from '../components/Cover.jsx'
 import Icon from '../components/Icon.jsx'
+import Wireframe from '../components/Wireframe.jsx'
 import { Result, Sample } from '../components/Tags.jsx'
 
 const pinned = profile.pinned.map((s) => find([...allCompetitions, ...allProjects], s)).filter(Boolean)
@@ -12,9 +13,12 @@ export default function Overview() {
   return (
     <>
       <title>{`${profile.name} – ${profile.role}`}</title>
-      <section className="box readme">
+      <section className="box readme hello">
+        <div>
         <h1>Hi, I'm {profile.name}</h1>
         {profile.about.map((t) => <p key={t}>{t}</p>)}
+        </div>
+        <Wireframe />
       </section>
 
       <section>

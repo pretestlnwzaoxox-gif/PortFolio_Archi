@@ -10,7 +10,7 @@ export default function Projects() {
   return (
     <>
       <title>{`Projects – ${profile.name}`}</title>
-      <ListPage title="Projects" items={allProjects} options={categories} field="category" text={(p) => `${p.title} ${p.location} ${p.summary}`}>
+      <ListPage title="Projects" items={allProjects} options={categories} field="category" text={(p) => `${p.title} ${p.stack.join(' ')} ${p.summary}`}>
         {(shown) => (
           <ul className="rows">
             {shown.map((p) => {
@@ -20,9 +20,10 @@ export default function Projects() {
                   <div>
                     <h2><Link className="cover-link" to={p.to}>{p.title}</Link></h2>
                     <p>{p.summary}</p>
+                    <ul className="tags">{p.stack.map((s) => <li key={s} className="tag">{s}</li>)}</ul>
                     <p className="meta">
                       {contest && <><Result>{contest.result}</Result><Sample item={contest} /></>}
-                      <span>{p.category}</span><span>{p.location}</span><span>{formatDate(p.date)}</span>
+                      <span>{p.category}</span><span>{formatDate(p.date)}</span>
                     </p>
                   </div>
                   <div className="thumb"><Cover item={p} /></div>

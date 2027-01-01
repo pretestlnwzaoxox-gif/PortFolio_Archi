@@ -6,8 +6,8 @@
 export const certificateTypes = ['Award', 'Participation', 'Course']
 
 export const certificates = [
-  { slug: 'bim-course', title: 'Introduction to BIM', issuer: 'Issuing institution', date: '2026-05', type: 'Course', file: '', url: '', sample: true },
-  { slug: 'waterfront-award', title: 'Second place, Waterfront Public Space Competition', issuer: 'Competition organizer', date: '2025-11', type: 'Award', competition: 'waterfront-competition', file: '', url: '', sample: true },
-  { slug: 'reuse-participation', title: 'Finalist, Building Reuse Workshop', issuer: 'Competition organizer', date: '2025-04', type: 'Participation', competition: 'reuse-workshop', file: '', url: '', sample: true },
-  { slug: 'small-house-award', title: 'Honorable mention, Small House Competition', issuer: 'Competition organizer', date: '2023-10', type: 'Award', competition: 'small-house-competition', file: '', url: '', sample: true },
+  { slug: 'iot-award', title: 'Second place, IoT Innovation Hackathon', issuer: 'Competition organizer', date: '2026-08', type: 'Award', competition: 'iot-hackathon', file: '', url: '', sample: true },
+  { slug: 'network-course', title: 'Networking Fundamentals', issuer: 'Issuing institution', date: '2026-05', type: 'Course', file: '', url: '', sample: true },
+  { slug: 'network-finalist', title: 'Finalist, Network Skills Contest', issuer: 'Competition organizer', date: '2025-04', type: 'Participation', competition: 'network-contest', file: '', url: '', sample: true },
+  { slug: 'web-award', title: 'Honorable mention, Web App Hackathon', issuer: 'Competition organizer', date: '2023-10', type: 'Award', competition: 'web-hackathon', file: '', url: '', sample: true },
 ]

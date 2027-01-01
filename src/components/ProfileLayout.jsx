@@ -8,7 +8,7 @@ export default function ProfileLayout() {
       <aside>
         <div className="who">
           <div className="avatar">
-            {profile.avatar ? <img src={profile.avatar} alt={profile.name} /> : <Scene name="courtyard" label="Drawing in place of a profile photo" />}
+            {profile.avatar ? <img src={profile.avatar} alt={profile.name} /> : <Scene name="laptop" label="Drawing in place of a profile photo" />}
           </div>
           <div>
             <p className="name">{profile.name}</p>
